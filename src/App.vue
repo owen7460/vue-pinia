@@ -1,11 +1,12 @@
-<script setup></script>
+<script setup>
+import { useCounterStore } from '@/stores/counter'
+
+const counterStore = useCounterStore()
+console.log(counterStore)
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <button @click="counterStore.increment">{{ counterStore.count }}</button>
 </template>
 
 <style scoped></style>
