@@ -1,5 +1,8 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import axios from 'axios'
+
+const API_URL = '/api/channels'
 
 export const useCounterStore = defineStore('counter', () => {
   //define state
@@ -9,9 +12,22 @@ export const useCounterStore = defineStore('counter', () => {
     count.value++
   }
 
+  //getter
+  const doubleCount = computed(() => count.value * 2)
+
+  //async
+  const list = ref([])
+  const getList = async () => {
+    const res = await axios.get(API_URL)
+    list.value = res.data
+  }
+
   //return as object
   return {
     count,
     increment,
+    doubleCount,
+    list,
+    getList,
   }
 })
